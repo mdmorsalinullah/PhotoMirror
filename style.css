@@ -1,0 +1,40 @@
+:root{color-scheme:light dark;--bg:#e9eaec;--panel:#fff;--ink:#17191d;--mute:#5d636e;--line:#dcdee3;--soft:#f3f4f6;--acc:#1f5eff;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#121314;--panel:#1b1d20;--ink:#eceef1;--mute:#9ba1ab;--line:#30333a;--soft:#25282d;--acc:#7ea2ff;--on:#0a1433}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Instrument Sans',system-ui,sans-serif;height:100vh;display:grid;grid-template:auto minmax(0,1fr)/400px minmax(0,1fr)}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header b{font-size:18px;margin-right:auto}
+.group{display:flex;align-items:center;gap:4px;padding:3px 3px 3px 10px;border:1px solid var(--line);border-radius:10px;color:var(--mute)}
+input,select,button,.file{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button,.file{cursor:pointer;font-weight:500}button:hover,.file:hover{border-color:var(--acc)}button:active{transform:translateY(1px)}
+.go{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible,.file:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+aside{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;background:var(--panel);border-right:1px solid var(--line)}
+nav{display:flex;flex-direction:column;gap:6px;padding:10px 8px;border-right:1px solid var(--line)}
+nav button{background:none;border-color:transparent;padding:14px 2px}
+nav button[aria-selected=true]{background:var(--acc);color:var(--on)}
+section{overflow:auto;padding:16px}
+h2{font-size:14px;margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line)}h2:first-child{margin-top:0;padding:0;border:0}
+label{display:block;position:relative;margin:12px 0;color:var(--mute)}
+label[data-v]::after{content:attr(data-v);position:absolute;right:0;top:0;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+section input,section select,section button{width:100%;margin-top:4px}
+section input[type=checkbox]{width:auto;margin:0 6px 0 0;accent-color:var(--acc)}
+section input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
+section input[type=color]{height:38px;padding:3px}
+main{overflow:auto;padding:16px;text-align:center;min-width:0}
+.drop{display:block;max-width:520px;margin:0 auto 8px;padding:20px;border:2px dashed var(--acc);background:var(--panel)}
+.loaded .drop{display:none}
+#msg{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:99px;background:var(--panel)}
+#info{color:var(--mute);margin:6px 0}
+.stage{display:block;width:fit-content;max-width:100%;margin:auto;position:relative;overflow:hidden;padding:22px}
+.stage::before{--m:linear-gradient(var(--mute) 0 0);content:"";position:absolute;inset:0;pointer-events:none;background:var(--m) left 0 top 21px/16px 1px,var(--m) left 21px top 0/1px 16px,var(--m) right 0 top 21px/16px 1px,var(--m) right 21px top 0/1px 16px,var(--m) left 0 bottom 21px/16px 1px,var(--m) left 21px bottom 0/1px 16px,var(--m) right 0 bottom 21px/16px 1px,var(--m) right 21px bottom 0/1px 16px;background-repeat:no-repeat}
+canvas{display:block;max-width:100%;max-height:calc(100vh - 300px);box-shadow:0 2px 16px #0003;touch-action:none;cursor:move;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/18px 18px}
+.loaded canvas{max-height:calc(100vh - 220px)}
+.stage.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--acc);box-shadow:0 0 24px 8px var(--acc);animation:scan 1.4s ease-in-out infinite alternate}
+@keyframes scan{from{top:0}to{top:100%}}
+@media(max-width:760px){body{display:flex;flex-direction:column;height:auto}main{order:1}aside{order:2;display:block}
+nav{flex-direction:row;position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line)}nav button{flex:1;padding:10px 2px}
+canvas,.loaded canvas{max-height:55vh}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
