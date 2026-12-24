@@ -19,16 +19,14 @@
 <meta property="og:image" content="https://photomirrorweb.vercel.app/icon-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org","@type": "WebSite","name": "Photomirror Web Editor","alternateName":["Photomirror","Photomirror Editor","photomirrorweb.vercel.app"],"url": "https://photomirrorweb.vercel.app/"}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><b>Photomirror Web Editor</b>
 <button id="undo">Undo</button><button id="redo">Redo</button>
-<label class="file" data-lockm="layers" style="margin:0;color:var(--ink)"><span id="uptxt">Upload photo</span><input type="file" id="file" accept="image/*"></label>
-<span class="group">Download<button data-f="png">PNG</button><button data-f="jpg">JPG</button><button class="go" data-f="pdf" data-lock="pdf">PDF</button></span>
-<span class="group" id="acct" hidden><span id="who" hidden></span><button id="login">Log in</button><button id="logout" hidden>Log out</button></span></header>
+<label class="file" style="margin:0;color:var(--ink)"><span id="uptxt">Upload photo</span><input type="file" id="file" accept="image/*"></label>
+<span class="group">Download<button data-f="png">PNG</button><button data-f="jpg">JPG</button><button class="go" data-f="pdf">PDF</button></span></header>
 <aside>
 <nav role="tablist"><button data-t="size" aria-selected="true">Size</button><button data-t="lay">Layers</button><button data-t="cut">Background remove</button><button data-t="adj">Adjust</button><button data-t="txt">Text</button></nav>
 <section id="size">
@@ -52,10 +50,10 @@
 <h2>Layers</h2>
 <p class="hint" id="layhint">No photos yet. Upload one to start.</p>
 <div id="layerlist" role="list"></div>
-<button class="go" id="addlayer" data-lockm="layers">Add photo layer</button>
+<button class="go" id="addlayer">Add photo layer</button>
 </section>
 <section id="cut" hidden>
-<button class="go" id="remove" data-lock="removeBg">Remove background</button><button id="restore">Restore background</button>
+<button class="go" id="remove">Remove background</button><button id="restore">Restore background</button>
 <label>Edge tolerance (photos without people)<input type="range" id="tol" min="5" max="120" value="40"></label>
 <label><input type="checkbox" id="useback"> Color behind photo</label><input type="color" id="back" value="#438edb" aria-label="Color behind photo">
 <h2>Brush</h2>
@@ -76,22 +74,6 @@
 </section>
 </aside>
 <main><label class="file drop" id="drop">Drop a photo here, paste it, or click to browse<input type="file" id="file2" accept="image/*"></label><p id="msg" role="status">Upload a photo to start.</p><div class="stage" id="stage"><canvas id="cv" aria-label="Page preview"></canvas></div><p id="info"></p></main>
-<dialog id="authdlg" aria-labelledby="authtitle">
-<form id="authform">
-<h2 id="authtitle">Log in</h2>
-<p id="authwhy" class="hint"></p>
-<button type="button" class="go" id="google">Continue with Google</button>
-<p id="aor" class="hint" style="text-align:center;margin:10px 0 0">or use your email</p>
-<input id="aemail" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
-<input id="apass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
-<button type="submit" class="go" id="asubmit">Log in</button>
-<p id="amsg" role="status" class="hint"></p>
-<button type="button" id="aswitch">Create an account</button>
-<button type="button" id="aforgot">Forgot password?</button>
-<button type="button" id="aclose">Close</button>
-</form>
-</dialog>
-<script src="auth.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

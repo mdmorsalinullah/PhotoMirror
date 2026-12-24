@@ -10,8 +10,6 @@ const say=t=>$('msg').textContent=t;
 const toPx=(v,u=$('unit').value)=>u==='px'?v:v/PER[u]*dpi;
 const fromPx=(v,u=$('unit').value)=>{return +(u==='px'?v:v/dpi*PER[u]).toFixed(u==='px'?0:2)};
 const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-/* features that need a login (see auth.js); never blocks when login is not set up */
-function need(f){const A=window.Auth;if(A&&A.locked(f)){A.open(f);return true}return false}
 
 P.forEach((p,i)=>$('preset').add(new Option(p[0],i)));
 for(const k of SKEYS){const l=document.createElement('label');l.textContent=k[0].toUpperCase()+k.slice(1);const r=Object.assign(document.createElement('input'),{type:'range',min:-100,max:100,value:0,id:k});l.append(r);$('sliders').append(l);r.oninput=()=>{const a=L();if(!a)return;a.S[k]=+r.value;schedule()}}
@@ -108,7 +106,6 @@ $('reset').onclick=()=>{const l=L();if(!l)return;l.p.filter='';$('filter').value
 /* adding photos: every photo becomes a layer */
 function addPhoto(f){
   if(!f)return;
-  if(layers.length>=1&&need('layers'))return;
   if(layers.length>=MAXL)return say(`You can have up to ${MAXL} layers. Delete one to add another.`);
   const img=new Image(),url=URL.createObjectURL(f),name=((f.name||'Photo').replace(/\.[^.]+$/,'')||'Photo').slice(0,30);
   img.onload=()=>{
@@ -124,7 +121,7 @@ function addPhoto(f){
 }
 $('file').onchange=e=>{addPhoto(e.target.files[0]);e.target.value=''};
 $('file2').onchange=e=>{addPhoto(e.target.files[0]);e.target.value=''};
-for(const id of ['file','file2'])$(id).addEventListener('click',e=>{if(layers.length>=1&&(layers.length>=MAXL?(say(`You can have up to ${MAXL} layers. Delete one to add another.`),true):need('layers')))e.preventDefault()});
+for(const id of ['file','file2'])$(id).addEventListener('click',e=>{if(layers.length>=MAXL){say(`You can have up to ${MAXL} layers. Delete one to add another.`);e.preventDefault()}});
 $('addlayer').onclick=()=>$('file').click();
 
 function transform(rotate){
@@ -141,7 +138,7 @@ function thumb(t,c){const g=t.getContext('2d'),k=Math.min(t.width/c.width,t.heig
 function selectLayer(i){cur=i;syncUI();fields();renderLayers();draw()}
 function moveLayer(i,d){const j=i+d;if(j<0||j>=layers.length)return;[layers[i],layers[j]]=[layers[j],layers[i]];if(cur===i)cur=j;else if(cur===j)cur=i;draw();commit()}
 function dupLayer(i){
-  if(need('layers'))return;if(layers.length>=MAXL)return say(`You can have up to ${MAXL} layers.`);
+  if(layers.length>=MAXL)return say(`You can have up to ${MAXL} layers.`);
   const s=layers[i],n=newLayer(s.orig,(s.name+' copy').slice(0,30));
   n.cut=s.cut;n.S={...s.S};n.p={...s.p};n.photo={...s.photo};
   n.photo.x=Math.max(0,Math.min(s.photo.x+W*.03,W-n.photo.w));n.photo.y=Math.max(0,Math.min(s.photo.y+W*.03,H-n.photo.h));
@@ -258,7 +255,7 @@ function edgeCut(source,tol){
 }
 $('remove').onclick=async()=>{
   const l=L();
-  if(!l)return say('Choose a photo first.');if(busy)return;if(need('removeBg'))return;busy=true;$('remove').disabled=true;$('stage').classList.add('scan');
+  if(!l)return say('Choose a photo first.');if(busy)return;busy=true;$('remove').disabled=true;$('stage').classList.add('scan');
   const source=l.orig,same=()=>source===l.orig&&layers.includes(l);
   try{
     say('Looking for people… the first run downloads the AI and can take a while.');
@@ -276,7 +273,7 @@ $('restore').onclick=()=>{const l=L();if(!l)return;l.cut=null;process(l)};
 
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 document.querySelectorAll('[data-f]').forEach(btn=>btn.onclick=async()=>{
-  const f=btn.dataset.f;if(f==='pdf'&&need('pdf'))return;
+  const f=btn.dataset.f;
   draw(true);play('flash');
   if(f==='png'){cv.toBlob(b=>save(b,'photo.png'),'image/png');return draw()}
   const o=mk(W,H),x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cv,0,0);draw();
